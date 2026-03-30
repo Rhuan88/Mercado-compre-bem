@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#16a34a"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Compre Bem"/>
+<title>Compre Bem — Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --green:#16a34a;--green-l:#22c55e;--green-dim:#dcfce7;--green-dark:#14532d;
+  --bg:#f8fdf9;--white:#ffffff;--gray:#f1f5f1;--border:#e2f0e4;
+  --text:#1a2e1c;--text2:#4b6b4e;--text3:#8aab8d;
+  --gold:#f59e0b;--red:#ef4444;
+  --shadow:0 2px 12px rgba(22,163,74,.10);
+  --shadow2:0 8px 32px rgba(22,163,74,.15);
+}
+body{background:var(--bg);font-family:'Lato',sans-serif;color:var(--text);min-height:100vh}
+h1,h2,h3,.brand{font-family:'Nunito',sans-serif}
+
+/* HEADER */
+.header{background:var(--green);color:#fff;padding:0 16px;height:60px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.header-right{display:flex;align-items:center;gap:12px}
+.cart-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;
+  border-radius:12px;padding:6px 14px;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+.cart-btn:hover{background:rgba(255,255,255,.3)}
+.cart-count{background:#fff;color:var(--green);border-radius:99px;width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+
+/* SEARCH */
+.search-wrap{padding:14px 16px;background:#fff;border-bottom:1px solid var(--border)}
+.search-inner{display:flex;gap:8px;align-items:center}
+.search-input{flex:1;background:var(--gray);border:2px solid var(--border);border-radius:12px;
+  padding:10px 14px;font-size:14px;font-family:'Lato',sans-serif;color:var(--text);outline:none;transition:border .2s}
+.search-input:focus{border-color:var(--green)}
+.search-input::placeholder{color:var(--text3)}
+
+/* CATS */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--border);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{padding:7px 16px;border-radius:99px;border:2px solid var(--border);background:#fff;
+  font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;
+  white-space:nowrap;color:var(--text2);transition:all .2s}
+.cat.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* PRODUCT GRID */
+.page{padding:16px;max-width:900px;margin:0 auto;padding-bottom:120px}
+.sec-title{font-size:13px;font-weight:700;color:var(--text3);text-transform:uppercase;
+  letter-spacing:.6px;margin:16px 0 10px;display:flex;align-items:center;gap:6px}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.prod-card{background:#fff;border:2px solid var(--border);border-radius:16px;padding:14px;
+  cursor:pointer;transition:all .2s;position:relative;text-align:center;user-select:none}
+.prod-card:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.prod-card.active{border-color:var(--green);background:var(--green-dim)}
+.prod-card.out{opacity:.45;cursor:not-allowed}
+.prod-emoji{font-size:34px;margin-bottom:8px;display:block;line-height:1}
+.prod-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3;
+  font-family:'Nunito',sans-serif}
+.prod-price{font-size:15px;font-weight:900;color:var(--green);font-family:'Nunito',sans-serif}
+.prod-unit{font-size:10px;color:var(--text3);margin-top:2px}
+.prod-badge{position:absolute;top:8px;right:8px;font-size:9px;font-weight:800;padding:2px 6px;
+  border-radius:99px;font-family:'Nunito',sans-serif}
+.badge-out{background:#fee2e2;color:var(--red)}
+.badge-low{background:#fef9c3;color:#92400e}
+.qty-ctrl{position:absolute;bottom:-1px;left:-1px;right:-1px;background:var(--green);
+  border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;
+  padding:4px 10px}
+.qty-ctrl button{background:transparent;border:none;color:#fff;font-size:18px;font-weight:900;
+  cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;transition:background .15s}
+.qty-ctrl button:hover{background:rgba(255,255,255,.2)}
+.qty-ctrl span{color:#fff;font-weight:900;font-family:'Nunito',sans-serif;font-size:15px}
+
+/* PEDIDOS BAR */
+.orders-bar{background:#fff;border-bottom:2px solid var(--border);padding:10px 16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between}
+.orders-bar:hover{background:var(--gray)}
+.orders-bar-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--green)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;
+  display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;max-height:92vh;
+  overflow-y:auto;animation:slideUp .3s ease;padding-bottom:env(safe-area-inset-bottom)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:40px;height:4px;background:var(--border);border-radius:99px;
+  margin:12px auto 0}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.sheet-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:19px;color:var(--text)}
+.close-btn{background:var(--gray);border:none;width:34px;height:34px;border-radius:99px;
+  cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.sheet-body{padding:0 20px 20px}
+
+/* CART ITEM */
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-emoji{font-size:28px;min-width:36px;text-align:center}
+.cart-info{flex:1}
+.cart-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--text)}
+.cart-price{font-size:13px;color:var(--green);font-weight:700;margin-top:2px}
+.cart-qty{display:flex;align-items:center;gap:8px}
+.cart-qty button{background:var(--gray);border:none;width:30px;height:30px;border-radius:8px;
+  font-size:16px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--text);transition:background .15s}
+.cart-qty button:hover{background:var(--green-dim)}
+.cart-qty span{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;min-width:24px;text-align:center}
+.cart-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:4px}
+
+/* SUMÁRIO */
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--text2)}
+.summary-total{display:flex;justify-content:space-between;padding:12px 0;font-size:17px;
+  font-family:'Nunito',sans-serif;font-weight:900;color:var(--text);border-top:2px solid var(--border);margin-top:4px}
+.summary-total span:last-child{color:var(--green)}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:5px;display:block;
+  font-family:'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.form-input{width:100%;background:var(--gray);border:2px solid var(--border);border-radius:12px;
+  padding:11px 14px;font-size:14px;font-family:'Lato',sans-serif;color:var(--text);outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--green)}
+textarea.form-input{resize:none;min-height:72px}
+.char-count{font-size:11px;color:var(--text3);text-align:right;margin-top:3px}
+
+/* PAY OPTIONS */
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.pay-opt{border:2px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;
+  transition:all .18s;text-align:center}
+.pay-opt:hover{border-color:var(--green-l)}
+.pay-opt.on{border-color:var(--green);background:var(--green-dim)}
+.pay-opt-icon{font-size:24px;margin-bottom:4px}
+.pay-opt-label{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--text)}
+.pay-opt-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* PIX */
+.pix-box{background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:14px;
+  text-align:center;margin-top:8px}
+.pix-chave{font-size:14px;font-weight:800;color:#1d4ed8;font-family:'Nunito',sans-serif;
+  word-break:break-all;margin:6px 0;padding:10px;background:#dbeafe;border-radius:8px}
+.pix-valor{font-size:12px;color:#3b82f6}
+
+/* BTN */
+.btn{width:100%;padding:15px;border-radius:14px;border:none;font-family:'Nunito',sans-serif;
+  font-weight:900;font-size:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;
+  justify-content:center;gap:8px}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-l)}
+.btn-green:disabled{opacity:.4;cursor:not-allowed}
+.btn-outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+.btn-outline:hover{background:var(--green-dim)}
+.btn-sm{width:auto;padding:8px 16px;font-size:13px;border-radius:10px}
+.btn-gap{display:flex;gap:8px;margin-top:12px}
+
+/* STATUS PILL */
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;
+  font-size:12px;font-weight:700;font-family:'Nunito',sans-serif}
+.s-wait{background:#fef3c7;color:#92400e}
+.s-ok{background:#d1fae5;color:#065f46}
+.s-prep{background:#e0f2fe;color:#0369a1}
+.s-ride{background:#f3e8ff;color:#6b21a8}
+.s-done{background:#dcfce7;color:#14532d}
+.s-cancel{background:#fee2e2;color:#991b1b}
+
+/* ORDER CARD */
+.order-card{background:#fff;border:2px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:10px}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.order-id{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px}
+.order-info{font-size:12px;color:var(--text2);margin-bottom:6px}
+.order-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{background:var(--gray);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;
+  font-family:'Nunito',sans-serif;color:var(--text2)}
+
+/* MOTOBOY NOTIF */
+.moto-notif{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-radius:14px;
+  padding:16px;margin-bottom:10px;animation:slideIn .4s ease}
+@keyframes slideIn{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.moto-notif-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;margin-bottom:4px}
+.moto-notif-info{font-size:13px;opacity:.9}
+
+/* FAB */
+.cart-fab{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;border:none;border-radius:99px;padding:14px 28px;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(22,163,74,.4);display:flex;align-items:center;gap:10px;
+  z-index:150;animation:fabIn .3s ease;white-space:nowrap}
+@keyframes fabIn{from{transform:translateX(-50%) scale(.8);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.cart-fab:hover{background:var(--green-l)}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px}
+.empty-text{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:var(--text2)}
+.empty-sub{font-size:13px;margin-top:4px}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:12px 0}
+
+/* SUCCESS */
+.success-box{background:var(--green-dim);border:2px solid #bbf7d0;border-radius:16px;
+  padding:20px;text-align:center;margin-bottom:16px}
+.success-icon{font-size:44px;margin-bottom:8px}
+.success-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;color:var(--green-dark)}
+.success-sub{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:var(--green-dark);color:#fff;border-radius:12px;padding:10px 20px;
+  font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;z-index:400;
+  white-space:nowrap;animation:toastAnim .3s ease;pointer-events:none}
+@keyframes toastAnim{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+
+@media(max-width:400px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ── DADOS ────────────────────────────────────────────────────────
+const PRODUTOS = [
+  {id:1,nome:'Arroz Branco 5kg',venda:28.90,estoque:50,cat:'Mercearia',img:'🌾'},
+  {id:2,nome:'Feijão Carioca 1kg',venda:8.50,estoque:60,cat:'Mercearia',img:'🫘'},
+  {id:3,nome:'Feijão Preto 1kg',venda:9.00,estoque:40,cat:'Mercearia',img:'🫘'},
+  {id:4,nome:'Óleo de Soja 900ml',venda:7.90,estoque:45,cat:'Mercearia',img:'🫙'},
+  {id:5,nome:'Açúcar Cristal 1kg',venda:4.80,estoque:70,cat:'Mercearia',img:'🍬'},
+  {id:6,nome:'Açúcar Refinado 1kg',venda:5.20,estoque:55,cat:'Mercearia',img:'🍬'},
+  {id:7,nome:'Sal Refinado 1kg',venda:2.50,estoque:80,cat:'Mercearia',img:'🧂'},
+  {id:8,nome:'Farinha de Trigo 1kg',venda:5.90,estoque:52,cat:'Mercearia',img:'🌾'},
+  {id:9,nome:'Macarrão Espaguete 500g',venda:4.50,estoque:60,cat:'Mercearia',img:'🍝'},
+  {id:10,nome:'Macarrão Parafuso 500g',venda:4.50,estoque:55,cat:'Mercearia',img:'🍝'},
+  {id:11,nome:'Macarrão Penne 500g',venda:4.80,estoque:45,cat:'Mercearia',img:'🍝'},
+  {id:12,nome:'Molho de Tomate 340g',venda:4.20,estoque:60,cat:'Mercearia',img:'🍅'},
+  {id:13,nome:'Extrato de Tomate 340g',venda:3.80,estoque:50,cat:'Mercearia',img:'🍅'},
+  {id:14,nome:'Azeite Extra Virgem 500ml',venda:32.90,estoque:20,cat:'Mercearia',img:'🫒'},
+  {id:15,nome:'Vinagre de Maçã 750ml',venda:6.90,estoque:30,cat:'Mercearia',img:'🍶'},
+  {id:16,nome:'Farinha de Mandioca 1kg',venda:5.50,estoque:35,cat:'Mercearia',img:'🌾'},
+  {id:17,nome:'Amido de Milho 500g',venda:4.20,estoque:40,cat:'Mercearia',img:'🌽'},
+  {id:18,nome:'Achocolatado em Pó 400g',venda:12.90,estoque:35,cat:'Mercearia',img:'🍫'},
+  {id:19,nome:'Leite em Pó 400g',venda:16.90,estoque:28,cat:'Mercearia',img:'🥛'},
+  {id:20,nome:'Leite Condensado 395g',venda:5.50,estoque:50,cat:'Mercearia',img:'🥛'},
+  {id:21,nome:'Creme de Leite 200g',venda:4.80,estoque:55,cat:'Mercearia',img:'🥛'},
+  {id:22,nome:'Milho em Lata 200g',venda:4.50,estoque:40,cat:'Mercearia',img:'🌽'},
+  {id:23,nome:'Ervilha em Lata 200g',venda:4.20,estoque:40,cat:'Mercearia',img:'🫛'},
+  {id:24,nome:'Atum em Lata 170g',venda:8.90,estoque:50,cat:'Mercearia',img:'🐟'},
+  {id:25,nome:'Sardinha em Lata 130g',venda:5.90,estoque:45,cat:'Mercearia',img:'🐟'},
+  {id:26,nome:'Caldo de Galinha 57g',venda:3.50,estoque:70,cat:'Mercearia',img:'🍗'},
+  {id:27,nome:'Tempero Completo 300g',venda:7.90,estoque:35,cat:'Mercearia',img:'🌿'},
+  {id:28,nome:'Canela em Pó 30g',venda:5.50,estoque:30,cat:'Mercearia',img:'🌿'},
+  {id:29,nome:'Pimenta do Reino 40g',venda:6.90,estoque:28,cat:'Mercearia',img:'🌶️'},
+  {id:30,nome:'Louro Folha 10g',venda:3.20,estoque:40,cat:'Mercearia',img:'🌿'},
+  // Laticínios
+  {id:31,nome:'Leite Integral 1L',venda:5.20,estoque:80,cat:'Laticínios',img:'🥛'},
+  {id:32,nome:'Leite Desnatado 1L',venda:5.50,estoque:60,cat:'Laticínios',img:'🥛'},
+  {id:33,nome:'Manteiga 200g',venda:11.90,estoque:30,cat:'Laticínios',img:'🧈'},
+  {id:34,nome:'Margarina 500g',venda:7.90,estoque:40,cat:'Laticínios',img:'🧈'},
+  {id:35,nome:'Queijo Mussarela 300g',venda:16.90,estoque:25,cat:'Laticínios',img:'🧀'},
+  {id:36,nome:'Queijo Prato 300g',venda:15.90,estoque:22,cat:'Laticínios',img:'🧀'},
+  {id:37,nome:'Requeijão Cremoso 200g',venda:8.90,estoque:35,cat:'Laticínios',img:'🧀'},
+  {id:38,nome:'Iogurte Natural 170g',venda:3.50,estoque:50,cat:'Laticínios',img:'🥣'},
+  {id:39,nome:'Iogurte de Morango 170g',venda:3.80,estoque:45,cat:'Laticínios',img:'🍓'},
+  {id:40,nome:'Iogurte Grego 100g',venda:5.90,estoque:30,cat:'Laticínios',img:'🥣'},
+  {id:41,nome:'Queijo Minas Frescal 300g',venda:12.90,estoque:20,cat:'Laticínios',img:'🧀'},
+  {id:42,nome:'Ovos Caipira Dúzia',venda:12.00,estoque:50,cat:'Laticínios',img:'🥚'},
+  {id:43,nome:'Ovos Brancos Dúzia',venda:10.00,estoque:60,cat:'Laticínios',img:'🥚'},
+  {id:44,nome:'Nata 200g',venda:7.50,estoque:20,cat:'Laticínios',img:'🥛'},
+  {id:45,nome:'Bebida Láctea 1L',venda:4.90,estoque:35,cat:'Laticínios',img:'🥛'},
+  // Padaria
+  {id:46,nome:'Pão de Forma 500g',venda:7.50,estoque:30,cat:'Padaria',img:'🍞'},
+  {id:47,nome:'Pão Integral 500g',venda:8.50,estoque:25,cat:'Padaria',img:'🍞'},
+  {id:48,nome:'Pão de Hot Dog 8un',venda:5.90,estoque:20,cat:'Padaria',img:'🌭'},
+  {id:49,nome:'Pão de Hambúrguer 8un',venda:6.50,estoque:20,cat:'Padaria',img:'🍔'},
+  {id:50,nome:'Torrada Tradicional 200g',venda:6.90,estoque:25,cat:'Padaria',img:'🍞'},
+  {id:51,nome:'Bolo de Chocolate 300g',venda:12.90,estoque:15,cat:'Padaria',img:'🎂'},
+  {id:52,nome:'Croissant 4un',venda:9.90,estoque:12,cat:'Padaria',img:'🥐'},
+  {id:53,nome:'Pão Sírio 8un',venda:7.90,estoque:18,cat:'Padaria',img:'🫓'},
+  {id:54,nome:'Pão de Queijo Cong. 400g',venda:14.90,estoque:20,cat:'Padaria',img:'🧀'},
+  {id:55,nome:'Biscoito Amanteigado 400g',venda:9.90,estoque:22,cat:'Padaria',img:'🍪'},
+  // Carnes
+  {id:56,nome:'Frango Inteiro Cong. 1kg',venda:22.00,estoque:30,cat:'Carnes',img:'🍗'},
+  {id:57,nome:'Peito de Frango 1kg',venda:26.00,estoque:25,cat:'Carnes',img:'🍗'},
+  {id:58,nome:'Coxa de Frango 1kg',venda:19.90,estoque:28,cat:'Carnes',img:'🍗'},
+  {id:59,nome:'Carne Moída 500g',venda:19.90,estoque:20,cat:'Carnes',img:'🥩'},
+  {id:60,nome:'Patinho Bovino 500g',venda:24.90,estoque:18,cat:'Carnes',img:'🥩'},
+  {id:61,nome:'Linguiça Toscana 500g',venda:16.90,estoque:25,cat:'Carnes',img:'🌭'},
+  {id:62,nome:'Salsicha Hot Dog 500g',venda:10.90,estoque:30,cat:'Carnes',img:'🌭'},
+  {id:63,nome:'Presunto Fatiado 200g',venda:9.90,estoque:25,cat:'Carnes',img:'🥓'},
+  {id:64,nome:'Bacon Defumado 200g',venda:11.90,estoque:22,cat:'Carnes',img:'🥓'},
+  {id:65,nome:'Calabresa Defumada 300g',venda:13.90,estoque:18,cat:'Carnes',img:'🌭'},
+  // Bebidas
+  {id:66,nome:'Água Mineral 1,5L',venda:3.00,estoque:100,cat:'Bebidas',img:'💧'},
+  {id:67,nome:'Água Mineral 500ml',venda:2.00,estoque:120,cat:'Bebidas',img:'💧'},
+  {id:68,nome:'Coca-Cola 2L',venda:9.90,estoque:40,cat:'Bebidas',img:'🥤'},
+  {id:69,nome:'Coca-Cola Lata 350ml',venda:4.50,estoque:60,cat:'Bebidas',img:'🥤'},
+  {id:70,nome:'Pepsi 2L',venda:8.90,estoque:30,cat:'Bebidas',img:'🥤'},
+  {id:71,nome:'Guaraná Antarctica 2L',venda:8.50,estoque:35,cat:'Bebidas',img:'🥤'},
+  {id:72,nome:'Suco de Laranja 1L',venda:7.90,estoque:25,cat:'Bebidas',img:'🍊'},
+  {id:73,nome:'Suco de Uva 1L',venda:9.90,estoque:20,cat:'Bebidas',img:'🍇'},
+  {id:74,nome:'Café Torrado 500g',venda:18.90,estoque:45,cat:'Bebidas',img:'☕'},
+  {id:75,nome:'Café Solúvel 100g',venda:14.90,estoque:30,cat:'Bebidas',img:'☕'},
+  {id:76,nome:'Chá Preto 25 sachês',venda:7.90,estoque:25,cat:'Bebidas',img:'🍵'},
+  {id:77,nome:'Cerveja Lager 350ml',venda:4.90,estoque:80,cat:'Bebidas',img:'🍺'},
+  {id:78,nome:'Vinho Tinto Suave 750ml',venda:29.90,estoque:15,cat:'Bebidas',img:'🍷'},
+  {id:79,nome:'Isotônico 500ml',venda:6.90,estoque:35,cat:'Bebidas',img:'🥤'},
+  {id:80,nome:'Energético 473ml',venda:9.90,estoque:30,cat:'Bebidas',img:'⚡'},
+  // Snacks
+  {id:81,nome:'Biscoito Cream Cracker 200g',venda:5.50,estoque:65,cat:'Snacks',img:'🍪'},
+  {id:82,nome:'Biscoito Maisena 200g',venda:5.20,estoque:60,cat:'Snacks',img:'🍪'},
+  {id:83,nome:'Biscoito Recheado 130g',venda:4.50,estoque:70,cat:'Snacks',img:'🍪'},
+  {id:84,nome:'Batata Palha 300g',venda:8.90,estoque:38,cat:'Snacks',img:'🥔'},
+  {id:85,nome:'Salgadinho 100g',venda:5.90,estoque:50,cat:'Snacks',img:'🍿'},
+  {id:86,nome:'Pipoca para Micro 100g',venda:5.50,estoque:40,cat:'Snacks',img:'🍿'},
+  {id:87,nome:'Amendoim Torrado 150g',venda:7.90,estoque:35,cat:'Snacks',img:'🥜'},
+  {id:88,nome:'Castanha de Caju 100g',venda:16.90,estoque:20,cat:'Snacks',img:'🥜'},
+  {id:89,nome:'Mix de Nuts 150g',venda:19.90,estoque:18,cat:'Snacks',img:'🥜'},
+  {id:90,nome:'Wafer Chocolate 3un',venda:5.50,estoque:30,cat:'Snacks',img:'🧇'},
+  // Hortifrúti
+  {id:91,nome:'Banana Prata Kg',venda:6.90,estoque:30,cat:'Hortifrúti',img:'🍌'},
+  {id:92,nome:'Maçã Fuji Kg',venda:9.90,estoque:25,cat:'Hortifrúti',img:'🍎'},
+  {id:93,nome:'Laranja Pera Kg',venda:5.90,estoque:35,cat:'Hortifrúti',img:'🍊'},
+  {id:94,nome:'Tomate Kg',venda:8.90,estoque:20,cat:'Hortifrúti',img:'🍅'},
+  {id:95,nome:'Cebola Kg',venda:5.50,estoque:40,cat:'Hortifrúti',img:'🧅'},
+  {id:96,nome:'Alho Cabeça',venda:3.90,estoque:50,cat:'Hortifrúti',img:'🧄'},
+  {id:97,nome:'Batata Inglesa Kg',venda:6.90,estoque:30,cat:'Hortifrúti',img:'🥔'},
+  {id:98,nome:'Cenoura Kg',venda:5.90,estoque:28,cat:'Hortifrúti',img:'🥕'},
+  {id:99,nome:'Alface Unidade',venda:3.50,estoque:20,cat:'Hortifrúti',img:'🥬'},
+  {id:100,nome:'Limão Tahiti Kg',venda:7.90,estoque:25,cat:'Hortifrúti',img:'🍋'},
+  // Limpeza
+  {id:101,nome:'Detergente 500ml',venda:3.20,estoque:90,cat:'Limpeza',img:'🧴'},
+  {id:102,nome:'Sabão em Pó 1kg',venda:14.50,estoque:28,cat:'Limpeza',img:'🧼'},
+  {id:103,nome:'Sabão em Barra 5un',venda:8.90,estoque:35,cat:'Limpeza',img:'🧼'},
+  {id:104,nome:'Amaciante 2L',venda:12.90,estoque:22,cat:'Limpeza',img:'🧴'},
+  {id:105,nome:'Água Sanitária 1L',venda:5.90,estoque:40,cat:'Limpeza',img:'🫧'},
+  {id:106,nome:'Desinfetante 500ml',venda:6.90,estoque:35,cat:'Limpeza',img:'🫧'},
+  {id:107,nome:'Esponja de Lavar 3un',venda:4.90,estoque:50,cat:'Limpeza',img:'🧽'},
+  {id:108,nome:'Limpador Multiuso 500ml',venda:7.90,estoque:30,cat:'Limpeza',img:'🧴'},
+  {id:109,nome:'Papel Toalha 2 rolos',venda:6.90,estoque:40,cat:'Limpeza',img:'🧻'},
+  {id:110,nome:'Papel Higiênico 12 rolos',venda:19.90,estoque:25,cat:'Limpeza',img:'🧻'},
+  // Higiene
+  {id:111,nome:'Shampoo 400ml',venda:14.90,estoque:30,cat:'Higiene',img:'🧴'},
+  {id:112,nome:'Condicionador 400ml',venda:14.90,estoque:28,cat:'Higiene',img:'🧴'},
+  {id:113,nome:'Sabonete Líquido 250ml',venda:8.90,estoque:35,cat:'Higiene',img:'🧼'},
+  {id:114,nome:'Sabonete Barra 90g',venda:2.50,estoque:60,cat:'Higiene',img:'🧼'},
+  {id:115,nome:'Creme Dental 90g',venda:4.90,estoque:50,cat:'Higiene',img:'🪥'},
+  {id:116,nome:'Escova de Dente',venda:6.90,estoque:40,cat:'Higiene',img:'🪥'},
+  {id:117,nome:'Desodorante Rollon 50ml',venda:12.90,estoque:25,cat:'Higiene',img:'🧴'},
+  {id:118,nome:'Desodorante Spray 150ml',venda:11.90,estoque:28,cat:'Higiene',img:'🧴'},
+  {id:119,nome:'Absorvente 8un',venda:6.90,estoque:35,cat:'Higiene',img:'🌸'},
+  {id:120,nome:'Algodão 100g',venda:5.90,estoque:30,cat:'Higiene',img:'☁️'},
+  // Congelados
+  {id:121,nome:'Pizza Mussarela Cong.',venda:22.90,estoque:15,cat:'Congelados',img:'🍕'},
+  {id:122,nome:'Pizza Calabresa Cong.',venda:23.90,estoque:14,cat:'Congelados',img:'🍕'},
+  {id:123,nome:'Hambúrguer Bovino 4un',venda:18.90,estoque:18,cat:'Congelados',img:'🍔'},
+  {id:124,nome:'Nuggets de Frango 300g',venda:15.90,estoque:22,cat:'Congelados',img:'🍗'},
+  {id:125,nome:'Batata Frita Cong. 400g',venda:12.90,estoque:20,cat:'Congelados',img:'🍟'},
+  {id:126,nome:'Lasanha Bolonhesa 600g',venda:24.90,estoque:12,cat:'Congelados',img:'🫕'},
+  {id:127,nome:'Peixe Empanado 300g',venda:19.90,estoque:15,cat:'Congelados',img:'🐟'},
+  {id:128,nome:'Ervilha Cong. 300g',venda:7.90,estoque:25,cat:'Congelados',img:'🫛'},
+  {id:129,nome:'Milho Verde Cong. 300g',venda:7.90,estoque:25,cat:'Congelados',img:'🌽'},
+  {id:130,nome:'Sorvete Creme 1,5L',venda:19.90,estoque:10,cat:'Congelados',img:'🍦'},
+  // Bebê & Infantil
+  {id:131,nome:'Fralda P pacote',venda:39.90,estoque:20,cat:'Bebê',img:'👶'},
+  {id:132,nome:'Fralda M pacote',venda:42.90,estoque:18,cat:'Bebê',img:'👶'},
+  {id:133,nome:'Fralda G pacote',venda:45.90,estoque:15,cat:'Bebê',img:'👶'},
+  {id:134,nome:'Lenço Umedecido 48un',venda:12.90,estoque:25,cat:'Bebê',img:'🍃'},
+  {id:135,nome:'Leite de Fórmula 400g',venda:54.90,estoque:12,cat:'Bebê',img:'🍼'},
+  // Pet
+  {id:136,nome:'Ração Cão Adulto 3kg',venda:39.90,estoque:18,cat:'Pet',img:'🐕'},
+  {id:137,nome:'Ração Gato Adulto 3kg',venda:44.90,estoque:15,cat:'Pet',img:'🐈'},
+  {id:138,nome:'Petisco para Cão 65g',venda:8.90,estoque:30,cat:'Pet',img:'🦴'},
+  {id:139,nome:'Areia para Gato 4kg',venda:22.90,estoque:20,cat:'Pet',img:'🐾'},
+  {id:140,nome:'Shampoo Pet 500ml',venda:19.90,estoque:15,cat:'Pet',img:'🚿'},
+  // Casa
+  {id:141,nome:'Vela Perfumada',venda:12.90,estoque:20,cat:'Casa',img:'🕯️'},
+  {id:142,nome:'Pilha AA 4un',venda:9.90,estoque:35,cat:'Casa',img:'🔋'},
+  {id:143,nome:'Pilha AAA 4un',venda:9.90,estoque:30,cat:'Casa',img:'🔋'},
+  {id:144,nome:'Saco de Lixo 30L 15un',venda:8.90,estoque:40,cat:'Casa',img:'🗑️'},
+  {id:145,nome:'Saco de Lixo 100L 10un',venda:11.90,estoque:30,cat:'Casa',img:'🗑️'},
+  {id:146,nome:'Filme Plástico 30cm',venda:7.90,estoque:25,cat:'Casa',img:'🌀'},
+  {id:147,nome:'Papel Alumínio 30cm',venda:9.90,estoque:22,cat:'Casa',img:'✨'},
+  {id:148,nome:'Palito de Dente 200un',venda:2.90,estoque:60,cat:'Casa',img:'🪥'},
+  {id:149,nome:'Guardanapo 100un',venda:5.90,estoque:45,cat:'Casa',img:'🧻'},
+  {id:150,nome:'Vela de Aniversário 24un',venda:4.90,estoque:30,cat:'Casa',img:'🎂'},
+];
+
+// ── STORAGE ──────────────────────────────────────────────────────
+const DB = {
+  get:(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  watch:(k,cb)=>{window.addEventListener('storage',e=>{if(e.key===k)cb()});
+    window.addEventListener('mcb_sync',e=>{if(e.detail===k)cb()})},
+  sync:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));
+    window.dispatchEvent(new CustomEvent('mcb_sync',{detail:k}))}catch{}}
+};
+
+// ── UTILITÁRIOS ──────────────────────────────────────────────────
+const R$=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const now=()=>new Date().toLocaleString('pt-BR');
+const genId=()=>'#'+Math.floor(10000+Math.random()*90000);
+const STATUS_LABEL={pending:'⏳ Aguardando',approved:'✅ Aprovado',preparing:'👨‍🍳 Preparando',
+  ready:'🏍️ Pronto',delivering:'🚀 A caminho!',delivered:'🎉 Entregue!',cancelled:'❌ Cancelado'};
+const STATUS_CLASS={pending:'s-wait',approved:'s-ok',preparing:'s-prep',
+  ready:'s-ride',delivering:'s-ride',delivered:'s-done',cancelled:'s-cancel'};
+
+// ── ESTADO ───────────────────────────────────────────────────────
+let state = {
+  produtos: DB.get('mcb_produtos', PRODUTOS),
+  pedidos: DB.get('mcb_pedidos', []),
+  config: DB.get('mcb_config', {taxaEntrega:8.00,pixChave:'compreben@pix.com.br',aceitaDinheiro:false}),
+  carrinho: [],
+  busca: '',
+  cat: 'Todos',
+  tela: 'loja', // loja | carrinho | checkout | pedidos
+  nome: DB.get('mcb_nome',''),
+  endereco: DB.get('mcb_end',''),
+  telefone: DB.get('mcb_tel',''),
+  pagamento: 'Pix',
+  obs: '',
+  toast: null,
+  pedidoFeito: null,
+};
+
+// ── SINCRONIZAÇÃO ─────────────────────────────────────────────────
+DB.watch('mcb_pedidos',()=>{state.pedidos=DB.get('mcb_pedidos',[]);render()});
+DB.watch('mcb_produtos',()=>{state.produtos=DB.get('mcb_produtos',PRODUTOS);render()});
+DB.watch('mcb_config',()=>{state.config=DB.get('mcb_config',state.config);render()});
+
+// ── AÇÕES ────────────────────────────────────────────────────────
+function addCart(p){
+  if(p.estoque<=0)return;
+  const ex=state.carrinho.find(x=>x.id===p.id);
+  if(ex)ex.qty++;
+  else state.carrinho.push({id:p.id,nome:p.nome,preco:p.venda,qty:1,img:p.img});
+  toast('Adicionado ao carrinho! 🛒');render();
+}
+function remCart(id){state.carrinho=state.carrinho.filter(x=>x.id!==id);render();}
+function setQty(id,q){
+  if(q<1){remCart(id);return;}
+  const it=state.carrinho.find(x=>x.id===id);
+  if(it)it.qty=q;render();
+}
+function fazerPedido(){
+  if(!state.carrinho.length||!state.nome||!state.endereco)return;
+  const total=state.carrinho.reduce((s,i)=>s+i.preco*i.qty,0);
+  const pedido={
+    id:genId(),data:now(),
+    cliente:state.nome,endereco:state.endereco,telefone:state.telefone,
+    itens:JSON.parse(JSON.stringify(state.carrinho)),
+    total,taxaEntrega:state.config.taxaEntrega,
+    pagamento:state.pagamento,obs:state.obs,
+    status:'pending',motoboyId:null,motoboy:null,motoMoto:null,
+  };
+  const pedidos=[...DB.get('mcb_pedidos',[]),pedido];
+  DB.sync('mcb_pedidos',pedidos);
+  state.pedidos=pedidos;
+  state.carrinho=[];
+  state.pedidoFeito=pedido;
+  state.obs='';
+  state.tela='loja';
+  toast('Pedido enviado com sucesso! ✅');
+  render();
+}
+function toast(msg){
+  state.toast=msg;render();
+  clearTimeout(window._toastT);
+  window._toastT=setTimeout(()=>{state.toast=null;render()},3000);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(){
+  const app=document.getElementById('app');
+  const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat))];
+  const config=state.config;
+  const prods=state.produtos.length?state.produtos:PRODUTOS;
+  const filtered=prods.filter(p=>
+    (state.cat==='Todos'||p.cat===state.cat)&&
+    p.nome.toLowerCase().includes(state.busca.toLowerCase())
+  );
+  const cartTotal=state.carrinho.reduce((s,i)=>s+i.preco*i.qty,0);
+  const cartCount=state.carrinho.reduce((s,i)=>s+i.qty,0);
+  const meusPedidos=state.pedidos.filter(p=>p.cliente===state.nome).slice().reverse();
+  const payOpts=['Pix','Débito',...(config.aceitaDinheiro?['Dinheiro']:[])];
+
+  let html=`
+  <div class="header">
+    <div class="brand">🛒 Compre Bem</div>
+    <div class="header-right">
+      ${meusPedidos.length?`<button class="cart-btn" onclick="state.tela='pedidos';render()">📦 ${meusPedidos.length}</button>`:''}
+      ${cartCount>0?`<button class="cart-btn" onclick="state.tela='carrinho';render()">
+        <span>🛒</span><div class="cart-count">${cartCount}</div>
+      </button>`:''}
+    </div>
+  </div>`;
+
+  // PEDIDOS FEITO SUCCESS
+  if(state.pedidoFeito&&state.tela==='loja'){
+    html+=`<div class="page" style="padding-top:16px">
+      <div class="success-box">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Pedido Realizado!</div>
+        <div class="success-sub">${state.pedidoFeito.id} · Aguardando aprovação do mercado</div>
+        <div class="btn-gap" style="justify-content:center">
+          <button class="btn btn-sm btn-outline" style="margin-top:12px" onclick="state.pedidoFeito=null;render()">Continuar comprando</button>
+          <button class="btn btn-sm btn-green" style="margin-top:12px" onclick="state.tela='pedidos';state.pedidoFeito=null;render()">Ver pedido</button>
+        </div>
+      </div>`;
+    html+=renderLoja(filtered,cats,cartCount,cartTotal);
+    html+=`</div>`;
+  } else if(state.tela==='loja'){
+    html+=`<div class="search-wrap"><div class="search-inner">
+      <input class="search-input" placeholder="🔍 Buscar produto..." value="${state.busca}"
+        oninput="state.busca=this.value;render()"/>
+    </div></div>
+    <div class="cats">${cats.map(c=>`<button class="cat${state.cat===c?' on':''}" onclick="state.cat='${c}';render()">${c}</button>`).join('')}</div>
+    <div class="page">${renderLoja(filtered,cats,cartCount,cartTotal)}</div>`;
+  } else if(state.tela==='carrinho'){
+    html+=renderCarrinho(cartTotal);
+  } else if(state.tela==='checkout'){
+    html+=renderCheckout(cartTotal,payOpts);
+  } else if(state.tela==='pedidos'){
+    html+=renderPedidos(meusPedidos);
+  }
+
+  if(cartCount>0&&state.tela==='loja'){
+    html+=`<button class="cart-fab" onclick="state.tela='carrinho';render()">
+      🛒 ${cartCount} ${cartCount===1?'item':'itens'} · ${R$(cartTotal)}
+    </button>`;
+  }
+
+  if(state.toast){html+=`<div class="toast">${state.toast}</div>`;}
+
+  app.innerHTML=html;
+}
+
+function renderLoja(filtered,cats,cartCount,cartTotal){
+  if(!filtered.length)return`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">Nenhum produto encontrado</div><div class="empty-sub">Tente outra busca</div></div>`;
+  const prods=state.produtos.length?state.produtos:PRODUTOS;
+  return filtered.map(p=>{
+    const inCart=state.carrinho.find(x=>x.id===p.id);
+    const prod=prods.find(x=>x.id===p.id)||p;
+    return `<div class="prod-grid" style="display:contents">
+      <div class="prod-card${prod.estoque<=0?' out':''}${inCart?' active':''}" ${prod.estoque>0?`onclick="addCart(${JSON.stringify(p).replace(/"/g,'&quot;')})"`:''}>
+        ${prod.estoque===0?`<div class="prod-badge badge-out">Esgotado</div>`:prod.estoque<5?`<div class="prod-badge badge-low">Últimas!</div>`:''}
+        ${inCart?`<div class="prod-qty-badge" style="position:absolute;top:8px;left:8px;background:var(--green);color:#fff;border-radius:99px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;font-family:Nunito,sans-serif">${inCart.qty}</div>`:''}
+        <span class="prod-emoji">${p.img}</span>
+        <div class="prod-name">${p.nome}</div>
+        <div class="prod-price">${R$(p.venda)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Para renderizar o grid precisa envolver tudo
+function renderLojaGrid(filtered){
+  if(!filtered.length)return`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">Nenhum produto encontrado</div></div>`;
+  return`<div class="prod-grid">${filtered.map(p=>{
+    const prods=state.produtos.length?state.produtos:PRODUTOS;
+    const prod=prods.find(x=>x.id===p.id)||p;
+    const inCart=state.carrinho.find(x=>x.id===p.id);
+    return `<div class="prod-card${prod.estoque<=0?' out':''}${inCart?' active':''}" ${prod.estoque>0?`onclick='addToCart(${p.id})'`:''}>
+      ${prod.estoque===0?`<div class="prod-badge badge-out">Esgotado</div>`:prod.estoque<5?`<div class="prod-badge badge-low">Últimas!</div>`:''}
+      ${inCart?`<div style="position:absolute;top:8px;left:8px;background:var(--green);color:#fff;border-radius:99px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;font-family:'Nunito',sans-serif">${inCart.qty}</div>`:''}
+      <span class="prod-emoji">${p.img}</span>
+      <div class="prod-name">${p.nome}</div>
+      <div class="prod-price">${R$(p.venda)}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderCarrinho(cartTotal){
+  const config=state.config;
+  return`<div class="header" style="background:#fff;border-bottom:2px solid var(--border)">
+    <button class="cart-btn" style="color:var(--green);background:var(--green-dim);border-color:var(--green)" onclick="state.tela='loja';render()">← Voltar</button>
+    <div class="brand" style="color:var(--text)">🛒 Carrinho</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page">
+    ${state.carrinho.length===0?`<div class="empty"><div class="empty-icon">🛒</div><div class="empty-text">Carrinho vazio</div><button class="btn btn-green btn-sm" style="margin:12px auto;width:auto" onclick="state.tela='loja';render()">Ver produtos</button></div>`:
+    state.carrinho.map(item=>`
+      <div class="cart-item">
+        <div class="cart-emoji">${item.img}</div>
+        <div class="cart-info">
+          <div class="cart-name">${item.nome}</div>
+          <div class="cart-price">${R$(item.preco*item.qty)}</div>
+        </div>
+        <div class="cart-qty">
+          <button onclick="setQty(${item.id},${item.qty-1})">−</button>
+          <span>${item.qty}</span>
+          <button onclick="setQty(${item.id},${item.qty+1})">+</button>
+        </div>
+        <button class="cart-remove" onclick="remCart(${item.id})">🗑️</button>
+      </div>`).join('')}
+    ${state.carrinho.length>0?`
+      <div class="divider"></div>
+      <div class="summary-row"><span>Subtotal</span><span>${R$(cartTotal)}</span></div>
+      <div class="summary-row"><span>Taxa de entrega</span><span>${R$(config.taxaEntrega)}</span></div>
+      <div class="summary-total"><span>Total</span><span>${R$(cartTotal+config.taxaEntrega)}</span></div>
+      <div style="height:12px"></div>
+      <button class="btn btn-green" onclick="state.tela='checkout';render()">Finalizar pedido →</button>`:''}
+  </div>`;
+}
+
+function renderCheckout(cartTotal,payOpts){
+  const config=state.config;
+  return`<div class="header" style="background:#fff;border-bottom:2px solid var(--border)">
+    <button class="cart-btn" style="color:var(--green);background:var(--green-dim);border-color:var(--green)" onclick="state.tela='carrinho';render()">← Voltar</button>
+    <div class="brand" style="color:var(--text)">📦 Finalizar</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page">
+    <div class="form-group">
+      <label class="form-label">Seu nome *</label>
+      <input class="form-input" placeholder="Maria da Silva" value="${state.nome}"
+        oninput="state.nome=this.value;DB.set('mcb_nome',this.value)"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Telefone</label>
+      <input class="form-input" placeholder="(51) 99999-0000" value="${state.telefone}"
+        oninput="state.telefone=this.value;DB.set('mcb_tel',this.value)"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Endereço de entrega *</label>
+      <input class="form-input" placeholder="Rua, número, bairro, complemento" value="${state.endereco}"
+        oninput="state.endereco=this.value;DB.set('mcb_end',this.value)"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Observações (${state.obs.length}/140)</label>
+      <textarea class="form-input" maxlength="140" placeholder="Troco para quanto? Alguma instrução especial?"
+        oninput="state.obs=this.value;render()">${state.obs}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Forma de pagamento</label>
+      <div class="pay-options">
+        ${payOpts.map(p=>`<div class="pay-opt${state.pagamento===p?' on':''}" onclick="state.pagamento='${p}';render()">
+          <div class="pay-opt-icon">${{Pix:'🔵',Débito:'💳',Dinheiro:'💵'}[p]}</div>
+          <div class="pay-opt-label">${p}</div>
+          <div class="pay-opt-sub">${{Pix:'Instantâneo',Débito:'Maquininha',Dinheiro:'Na entrega'}[p]}</div>
+        </div>`).join('')}
+      </div>
+      ${!config.aceitaDinheiro?`<div style="font-size:11px;color:var(--text3);margin-top:4px">💵 Dinheiro indisponível no momento</div>`:''}
+    </div>
+    ${state.pagamento==='Pix'?`<div class="pix-box">
+      <div style="font-size:12px;color:#3b82f6;font-weight:700">Chave Pix do Mercado</div>
+      <div class="pix-chave">${config.pixChave||'compreben@pix.com.br'}</div>
+      <div class="pix-valor">Valor a pagar: ${R$(cartTotal+config.taxaEntrega)}<br/>Envie o comprovante na observação acima</div>
+    </div>`:''}
+    <div class="divider"></div>
+    <div class="summary-row"><span>Subtotal</span><span>${R$(cartTotal)}</span></div>
+    <div class="summary-row"><span>Taxa de entrega</span><span>${R$(config.taxaEntrega)}</span></div>
+    <div class="summary-total"><span>Total</span><span>${R$(cartTotal+config.taxaEntrega)}</span></div>
+    <div style="height:16px"></div>
+    <button class="btn btn-green" onclick="fazerPedido()" ${!state.nome||!state.endereco?'disabled':''}>
+      ✅ Confirmar Pedido
+    </button>
+    ${!state.nome||!state.endereco?`<div style="font-size:12px;color:var(--text3);text-align:center;margin-top:8px">Preencha nome e endereço para continuar</div>`:''}
+  </div>`;
+}
+
+function renderPedidos(meusPedidos){
+  return`<div class="header" style="background:#fff;border-bottom:2px solid var(--border)">
+    <button class="cart-btn" style="color:var(--green);background:var(--green-dim);border-color:var(--green)" onclick="state.tela='loja';render()">← Voltar</button>
+    <div class="brand" style="color:var(--text)">📦 Meus Pedidos</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page">
+    ${meusPedidos.length===0?`<div class="empty"><div class="empty-icon">📦</div><div class="empty-text">Nenhum pedido ainda</div><button class="btn btn-green btn-sm" style="margin:12px auto;width:auto" onclick="state.tela='loja';render()">Fazer meu primeiro pedido</button></div>`:
+    meusPedidos.map(p=>`
+      <div class="order-card">
+        <div class="order-head">
+          <div>
+            <div class="order-id">${p.id}</div>
+            <div class="order-info">${p.data}</div>
+          </div>
+          <span class="status-pill ${STATUS_CLASS[p.status]}">${STATUS_LABEL[p.status]}</span>
+        </div>
+        <div class="order-info">Total: <strong>${R$(p.total+p.taxaEntrega)}</strong> · ${p.pagamento}</div>
+        ${p.status==='delivering'&&p.motoboy?`
+          <div class="moto-notif">
+            <div class="moto-notif-title">🏍️ Motoboy a caminho!</div>
+            <div class="moto-notif-info">${p.motoboy} · ${p.motoMoto||''}</div>
+          </div>`:''
+        }
+        <div class="order-chips">
+          ${p.itens.map(i=>`<span class="chip">${i.img} ${i.nome} ×${i.qty}</span>`).join('')}
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+// Global para onclick inline
+window.addToCart=function(id){
+  const prods=state.produtos.length?state.produtos:PRODUTOS;
+  const p=prods.find(x=>x.id===id);
+  if(p)addCart(p);
+};
+
+render();
+
+// Atualização ao voltar à aba
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    state.pedidos=DB.get('mcb_pedidos',[]);
+    state.produtos=DB.get('mcb_produtos',PRODUTOS);
+    state.config=DB.get('mcb_config',state.config);
+    render();
+  }
+});
+</script>
+</body>
+</html>

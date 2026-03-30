@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#7c3aed"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Motoboy Compre Bem"/>
+<title>Motoboy — Compre Bem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --purple:#7c3aed;--purple-l:#8b5cf6;--purple-dim:#f3e8ff;
+  --dark:#1a0a2e;--dark2:#2d1b69;
+  --gold:#f59e0b;--gold-dim:#fffbeb;
+  --green:#16a34a;--green-dim:#dcfce7;
+  --red:#ef4444;--red-dim:#fee2e2;
+  --blue:#2563eb;--blue-dim:#dbeafe;
+  --bg:#f8f5ff;--white:#fff;--border:#e5dff5;
+  --text:#1e0a3c;--text2:#5b3fa0;--text3:#9b85c5;
+}
+body{background:var(--bg);font-family:'Lato',sans-serif;color:var(--text);min-height:100vh}
+.brand,.sec-title,.num{font-family:'Nunito',sans-serif}
+
+/* SELECT SCREEN */
+.select-screen{min-height:100vh;background:linear-gradient(160deg,var(--dark),var(--dark2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.select-logo{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:#fff;
+  margin-bottom:6px;text-align:center}
+.select-logo span{color:var(--gold)}
+.select-sub{color:rgba(255,255,255,.4);font-size:14px;margin-bottom:40px;text-align:center}
+.select-cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px}
+.moto-select-card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);
+  border-radius:18px;padding:18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:16px}
+.moto-select-card:hover{background:rgba(255,255,255,.15);border-color:var(--gold)}
+.moto-select-card:active{transform:scale(.97)}
+.moto-avatar{width:52px;height:52px;background:var(--purple);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:26px}
+.moto-select-name{font-family:'Nunito',sans-serif;font-weight:800;color:#fff;font-size:16px}
+.moto-select-info{color:rgba(255,255,255,.5);font-size:12px;margin-top:3px}
+
+/* HEADER */
+.header{background:var(--purple);color:#fff;height:60px;display:flex;align-items:center;
+  padding:0 16px;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(124,58,237,.3)}
+.brand{font-size:17px;font-weight:900;flex:1;display:flex;align-items:center;gap:8px}
+.header-sub{font-size:11px;opacity:.6;font-weight:400}
+.notif-pulse{width:10px;height:10px;background:var(--gold);border-radius:99px;
+  box-shadow:0 0 0 0 rgba(245,158,11,.4);animation:pulseAnim 2s infinite}
+@keyframes pulseAnim{0%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+
+/* TAB BAR */
+.tab-bar{background:#fff;border-bottom:2px solid var(--border);display:flex;
+  position:sticky;top:60px;z-index:99}
+.tab{flex:1;padding:12px 8px;border:none;background:transparent;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:12px;cursor:pointer;color:var(--text3);
+  border-bottom:3px solid transparent;transition:all .2s;text-align:center}
+.tab.on{color:var(--purple);border-bottom-color:var(--purple)}
+.notif-dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:99px;
+  margin-left:3px;vertical-align:middle}
+
+/* PAGE */
+.page{padding:16px;max-width:700px;margin:0 auto;padding-bottom:30px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat-value{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--purple)}
+.stat-value.gold{color:var(--gold)}
+.stat-value.green{color:var(--green)}
+.stat-label{font-size:11px;color:var(--text3);margin-top:4px;font-weight:600}
+
+/* ORDER CARDS */
+.order-card{background:#fff;border:2px solid var(--border);border-radius:18px;
+  padding:16px;margin-bottom:12px;transition:all .2s}
+.order-card.new-order{border-color:var(--gold);background:var(--gold-dim);
+  animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.15)}50%{box-shadow:0 0 20px rgba(245,158,11,.2)}}
+.order-card.in-route{border-color:var(--purple);background:var(--purple-dim)}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.order-id{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--text)}
+.order-date{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:800;font-family:'Nunito',sans-serif}
+.b-gold{background:#fef3c7;color:#92400e}
+.b-purple{background:var(--purple-dim);color:var(--purple)}
+.b-green{background:var(--green-dim);color:#065f46}
+.b-red{background:var(--red-dim);color:#991b1b}
+.b-blue{background:var(--blue-dim);color:var(--blue)}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-bottom:10px}
+.info-grid span:first-child{color:var(--text3);font-weight:600;white-space:nowrap}
+.info-grid span:last-child{color:var(--text);font-weight:500}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.15);
+  border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;
+  font-family:'Nunito',sans-serif;color:var(--text2)}
+
+/* DELIVERY FEE BOX */
+.fee-box{background:linear-gradient(135deg,var(--purple),var(--purple-l));color:#fff;
+  border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:12px}
+.fee-label{font-size:12px;opacity:.8}
+.fee-value{font-family:'Nunito',sans-serif;font-weight:900;font-size:18px}
+
+/* OBS BOX */
+.obs-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;font-size:12px;color:var(--text2);margin-bottom:10px}
+
+/* BTN */
+.btn{width:100%;padding:14px;border-radius:14px;border:none;font-family:'Nunito',sans-serif;
+  font-weight:900;font-size:15px;cursor:pointer;transition:all .2s;display:flex;
+  align-items:center;justify-content:center;gap:8px}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:var(--purple-l)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{opacity:.9}
+.btn-gold{background:var(--gold);color:#111}
+.btn-outline{background:transparent;color:var(--purple);border:2px solid var(--purple)}
+.btn-sm{width:auto;padding:8px 16px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:12px 0}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-icon{font-size:52px;margin-bottom:12px}
+.empty-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--text2)}
+.empty-sub{font-size:13px;margin-top:6px}
+
+/* HIST TABLE */
+.hist-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.hist-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.hist-tbl th{background:var(--bg);padding:10px 12px;text-align:left;font-size:11px;
+  font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1px solid var(--border)}
+.hist-tbl td{padding:10px 12px;border-bottom:1px solid #f5f0ff;vertical-align:middle}
+.hist-tbl tr:last-child td{border-bottom:none}
+
+/* PROFILE BAR */
+.profile-bar{background:linear-gradient(135deg,var(--dark),var(--dark2));
+  color:#fff;padding:16px;border-radius:16px;margin-bottom:16px;
+  display:flex;align-items:center;gap:16px}
+.profile-avatar{width:50px;height:50px;background:var(--purple);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:26px}
+.profile-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px}
+.profile-moto{font-size:12px;opacity:.6;margin-top:3px}
+.profile-stats{display:flex;gap:16px;margin-top:8px}
+.profile-stat{font-size:12px;opacity:.7}
+.profile-stat span{font-weight:800;opacity:1;color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--dark);color:#fff;border-radius:12px;padding:10px 20px;
+  font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;z-index:400;
+  white-space:nowrap;pointer-events:none;animation:toastIn .3s ease}
+@keyframes toastIn{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ── STORAGE ──────────────────────────────────────────────────────
+const DB={
+  get:(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  sync:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));
+    window.dispatchEvent(new CustomEvent('mcb_sync',{detail:k}))}catch{}}
+};
+
+const MOTOBOYS_BASE=[
+  {id:1,nome:'Carlos Silva',moto:'Honda CG 160 · Prata · ABC-1234',tel:'(51)99999-1111',ativo:true,entregas:0},
+  {id:2,nome:'João Pereira',moto:'Yamaha Factor 150 · Vermelha · DEF-5678',tel:'(51)99999-2222',ativo:true,entregas:0},
+];
+
+const R$=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const now=()=>new Date().toLocaleString('pt-BR');
+const todayStr=()=>new Date().toLocaleDateString('pt-BR');
+
+// ── ESTADO ───────────────────────────────────────────────────────
+let state={
+  motoboyId: DB.get('mcb_moto_id',null),
+  tab:'disponivel',
+  pedidos:[],
+  motoboys:[],
+  toast:null,
+};
+
+function loadData(){
+  state.pedidos=DB.get('mcb_pedidos',[]);
+  state.motoboys=DB.get('mcb_motoboys',MOTOBOYS_BASE);
+}
+loadData();
+
+// ── AÇÕES ────────────────────────────────────────────────────────
+function selecionarMotoboy(id){
+  state.motoboyId=id;
+  DB.set('mcb_moto_id',id);
+  render();
+}
+
+function aceitarPedido(pedId){
+  const moto=state.motoboys.find(m=>m.id===state.motoboyId);
+  if(!moto)return;
+  loadData();
+  state.pedidos=state.pedidos.map(p=>p.id===pedId
+    ?{...p,status:'delivering',motoboyId:moto.id,motoboy:moto.nome,motoMoto:moto.moto,acceptedAt:now()}:p);
+  DB.sync('mcb_pedidos',state.pedidos);
+  toast('Pedido aceito! 🏍️ O cliente foi notificado.');render();
+}
+
+function confirmarEntrega(pedId){
+  loadData();
+  state.pedidos=state.pedidos.map(p=>p.id===pedId
+    ?{...p,status:'delivered',deliveredAt:now()}:p);
+  // Incrementar entregas do motoboy
+  state.motoboys=state.motoboys.map(m=>m.id===state.motoboyId
+    ?{...m,entregas:(m.entregas||0)+1}:m);
+  DB.sync('mcb_pedidos',state.pedidos);
+  DB.sync('mcb_motoboys',state.motoboys);
+  toast('Entrega confirmada! 🎉 +' + R$(state.pedidos.find(p=>p.id===pedId)?.taxaEntrega||0));render();
+}
+
+function toast(msg){
+  state.toast=msg;render();
+  clearTimeout(window._t);
+  window._t=setTimeout(()=>{state.toast=null;render();},3500);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(){
+  const app=document.getElementById('app');
+  loadData();
+
+  const motoboys=state.motoboys.filter(m=>m.ativo);
+  const moto=state.motoboys.find(m=>m.id===state.motoboyId);
+
+  // Sem motoboy selecionado
+  if(!state.motoboyId||!moto){
+    app.innerHTML=`
+    <div class="select-screen">
+      <div class="select-logo">🏍️ Compre <span>Bem</span></div>
+      <div class="select-sub">App do Entregador<br/>Selecione seu perfil para começar</div>
+      <div class="select-cards">
+        ${motoboys.length===0?`<div style="color:rgba(255,255,255,.4);text-align:center;font-size:14px">Nenhum motoboy cadastrado.<br/>Peça ao ADM para cadastrar.</div>`:
+        motoboys.map(m=>`
+          <div class="moto-select-card" onclick="selecionarMotoboy(${m.id})">
+            <div class="moto-avatar">🏍️</div>
+            <div>
+              <div class="moto-select-name">${m.nome}</div>
+              <div class="moto-select-info">${m.moto}</div>
+              <div class="moto-select-info">${m.entregas||0} entregas realizadas</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+    ${state.toast?`<div class="toast">${state.toast}</div>`:''}`;
+    return;
+  }
+
+  // Pedidos filtrados para este motoboy
+  const prontos=state.pedidos.filter(p=>p.status==='ready');
+  const meusPedidos=state.pedidos.filter(p=>p.motoboyId===state.motoboyId&&p.status==='delivering');
+  const historico=state.pedidos.filter(p=>p.motoboyId===state.motoboyId&&p.status==='delivered').slice().reverse();
+  const hoje=historico.filter(p=>p.deliveredAt&&p.deliveredAt.startsWith(todayStr()));
+  const ganhoHoje=hoje.reduce((s,p)=>s+p.taxaEntrega,0);
+  const ganhoTotal=historico.reduce((s,p)=>s+p.taxaEntrega,0);
+
+  let html=`
+  <div class="header">
+    <div>
+      <div class="brand">🏍️ ${moto.nome}</div>
+      <div class="header-sub">${moto.moto}</div>
+    </div>
+    ${prontos.length>0?`<div class="notif-pulse"></div>`:''}
+    <button style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;
+      padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer"
+      onclick="state.motoboyId=null;DB.set('mcb_moto_id',null);render()">Trocar</button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab${state.tab==='disponivel'?' on':''}" onclick="state.tab='disponivel';render()">
+      🔔 Disponíveis${prontos.length>0?`<span class="notif-dot"></span>`:''}
+    </button>
+    <button class="tab${state.tab==='rota'?' on':''}" onclick="state.tab='rota';render()">
+      🚀 Em Rota${meusPedidos.length>0?`<span class="notif-dot"></span>`:''}
+    </button>
+    <button class="tab${state.tab==='historico'?' on':''}" onclick="state.tab='historico';render()">
+      ✅ Histórico
+    </button>
+  </div>
+  <div class="page">`;
+
+  // PROFILE BAR
+  html+=`<div class="profile-bar">
+    <div class="profile-avatar">🏍️</div>
+    <div style="flex:1">
+      <div class="profile-name">${moto.nome}</div>
+      <div class="profile-moto">${moto.moto}</div>
+      <div class="profile-stats">
+        <div class="profile-stat">Hoje: <span>${hoje.length} entrega${hoje.length!==1?'s':''}</span></div>
+        <div class="profile-stat">Ganhos hoje: <span>${R$(ganhoHoje)}</span></div>
+        <div class="profile-stat">Total: <span>${R$(ganhoTotal)}</span></div>
+      </div>
+    </div>
+  </div>`;
+
+  // ABA DISPONÍVEIS
+  if(state.tab==='disponivel'){
+    if(prontos.length===0){
+      html+=`<div class="empty">
+        <div class="empty-icon">⏳</div>
+        <div class="empty-title">Nenhum pedido disponível</div>
+        <div class="empty-sub">Aguarde o ADM preparar e liberar os pedidos.<br/>Esta tela atualiza automaticamente.</div>
+      </div>`;
+    } else {
+      html+=`<div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--text2);margin-bottom:12px">
+        ${prontos.length} pedido${prontos.length!==1?'s':''} aguardando retirada
+      </div>`;
+      html+=prontos.map(ped=>`
+        <div class="order-card new-order">
+          <div class="order-head">
+            <div>
+              <div class="order-id">${ped.id}</div>
+              <div class="order-date">${ped.data}</div>
+            </div>
+            <span class="badge b-gold">✨ Novo!</span>
+          </div>
+          <div class="info-grid">
+            <span>Cliente:</span><span><strong>${ped.cliente}</strong></span>
+            <span>Telefone:</span><span>${ped.telefone||'—'}</span>
+            <span>Endereço:</span><span><strong>${ped.endereco}</strong></span>
+            <span>Pagamento:</span><span>${ped.pagamento}</span>
+          </div>
+          <div class="fee-box">
+            <div>
+              <div class="fee-label">Sua taxa de entrega</div>
+              <div class="fee-value">${R$(ped.taxaEntrega)}</div>
+            </div>
+            <div style="font-size:30px">💰</div>
+          </div>
+          ${ped.obs?`<div class="obs-box">💬 ${ped.obs}</div>`:''}
+          <div class="chips">
+            ${ped.itens.map(i=>`<span class="chip">${i.img} ${i.nome} ×${i.qty}</span>`).join('')}
+          </div>
+          <button class="btn btn-purple" onclick="aceitarPedido('${ped.id}')">
+            🏍️ Peguei o Pedido!
+          </button>
+        </div>`).join('');
+    }
+  }
+
+  // ABA EM ROTA
+  else if(state.tab==='rota'){
+    if(meusPedidos.length===0){
+      html+=`<div class="empty">
+        <div class="empty-icon">🚀</div>
+        <div class="empty-title">Nenhum pedido em rota</div>
+        <div class="empty-sub">Vá para a aba "Disponíveis" para aceitar pedidos.</div>
+      </div>`;
+    } else {
+      html+=meusPedidos.map(ped=>`
+        <div class="order-card in-route">
+          <div class="order-head">
+            <div>
+              <div class="order-id">${ped.id}</div>
+              <div class="order-date">Aceito: ${ped.acceptedAt||ped.data}</div>
+            </div>
+            <span class="badge b-purple">🚀 Em Rota</span>
+          </div>
+          <div class="info-grid">
+            <span>Cliente:</span><span><strong>${ped.cliente}</strong></span>
+            <span>Telefone:</span><span><a href="tel:${(ped.telefone||'').replace(/\D/g,'')}" style="color:var(--purple);font-weight:700">${ped.telefone||'—'}</a></span>
+            <span>Endereço:</span><span><strong>${ped.endereco}</strong></span>
+            <span>Pagamento:</span><span>${ped.pagamento}</span>
+          </div>
+          <div class="fee-box">
+            <div>
+              <div class="fee-label">Sua taxa de entrega</div>
+              <div class="fee-value">${R$(ped.taxaEntrega)}</div>
+            </div>
+            <div style="font-size:30px">💰</div>
+          </div>
+          ${ped.obs?`<div class="obs-box">💬 ${ped.obs}</div>`:''}
+          <div class="chips" style="margin-bottom:14px">
+            ${ped.itens.map(i=>`<span class="chip">${i.img} ${i.nome} ×${i.qty}</span>`).join('')}
+          </div>
+          <button class="btn btn-green" onclick="confirmarEntrega('${ped.id}')">
+            ✅ Entregue! Confirmar
+          </button>
+        </div>`).join('');
+    }
+  }
+
+  // ABA HISTÓRICO
+  else if(state.tab==='historico'){
+    html+=`<div class="stats-row">
+      <div class="stat">
+        <div class="stat-value">${hoje.length}</div>
+        <div class="stat-label">Hoje</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value green">${R$(ganhoHoje)}</div>
+        <div class="stat-label">Ganhos hoje</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value gold">${R$(ganhoTotal)}</div>
+        <div class="stat-label">Total geral</div>
+      </div>
+    </div>`;
+
+    if(historico.length===0){
+      html+=`<div class="empty">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Sem histórico ainda</div>
+        <div class="empty-sub">Suas entregas realizadas aparecerão aqui.</div>
+      </div>`;
+    } else {
+      html+=`<div class="hist-wrap">
+        <table class="hist-tbl">
+          <thead><tr>
+            <th>Pedido</th><th>Cliente</th><th>Total</th><th>Taxa</th><th>Horário</th>
+          </tr></thead>
+          <tbody>
+            ${historico.map(p=>`<tr>
+              <td style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--purple)">${p.id}</td>
+              <td style="font-weight:600">${p.cliente}</td>
+              <td>${R$(p.total)}</td>
+              <td style="font-weight:700;color:var(--green)">${R$(p.taxaEntrega)}</td>
+              <td style="font-size:11px;color:var(--text3)">${p.deliveredAt||p.data}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    }
+  }
+
+  html+=`</div>`;
+  if(state.toast){html+=`<div class="toast">${state.toast}</div>`;}
+  app.innerHTML=html;
+}
+
+render();
+
+// Sync em tempo real
+window.addEventListener('mcb_sync',e=>{if(e.detail==='mcb_pedidos'||e.detail==='mcb_motoboys'){loadData();render();}});
+window.addEventListener('storage',e=>{if(e.key==='mcb_pedidos'||e.key==='mcb_motoboys'){loadData();render();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadData();render();}});
+
+// Atualização automática a cada 15s (útil em dispositivos diferentes)
+setInterval(()=>{if(!document.hidden){loadData();render();}},15000);
+</script>
+</body>
+</html>
